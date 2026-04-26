@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Web de Salud Visual</title>
+
+<style>
+:root{
+  --azul:#0f172a;
+  --azul2:#1e3a8a;
+  --celeste:#0ea5e9;
+  --verde:#16a34a;
+}
+
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Segoe UI, Arial, sans-serif;background:#eef5fb;color:#1f2937;line-height:1.6}
+
+header{
+  background:linear-gradient(135deg,var(--azul),var(--azul2),var(--celeste));
+  color:white;
+  padding:20px 8%;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+header h1{margin:0}
+header p{margin:6px 0 14px;opacity:.9}
+
+nav a{
+  color:#e0f2fe;
+  margin-right:15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover{text-decoration:underline;color:white}
+
+.container{width:90%;max-width:1100px;margin:auto;padding:20px}
+
+.card{
+  background:white;
+  padding:25px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08)
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.info-box{
+  background:#f8fbff;
+  padding:18px;
+  border-left:5px solid var(--azul2);
+  border-radius:12px;
+}
+
+.question{
+  background:#f8fbff;
+  padding:15px;
+  border-left:5px solid var(--azul2);
+  margin:15px 0;
+  border-radius:10px;
+}
+
+select{
+  margin-top:8px;
+  padding:8px;
+  width:100%;
+  max-width:350px;
+}
+
+button{
+  background:var(--verde);
+  color:white;
+  padding:12px 18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{background:#12813b}
+
+.resultado{margin-top:20px;padding:20px;border-radius:10px}
+.bajo{background:#dcfce7;border-left:6px solid #16a34a}
+.medio{background:#fef9c3;border-left:6px solid #ca8a04}
+.alto{background:#fee2e2;border-left:6px solid #dc2626}
+
+footer{
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Sistema Web Educativo de Salud Visual</h1>
+<p>Prevención del daño ocular visual mediante educación digital y arquitectura en nube</p>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#problema">Problema</a>
+<a href="#info">Información</a>
+<a href="#riesgo">Factores</a>
+<a href="#evaluacion">Evaluación</a>
+<a href="#recomendaciones">Recomendaciones</a>
+<a href="#impacto">Impacto</a>
+<a href="#proyecto">Proyecto</a>
+</nav>
+</header>
+
+<div class="container">
+
+<section id="inicio" class="card">
+<h2>Introducción</h2>
+<p>El sistema web educativo de salud visual tiene como propósito informar, orientar y apoyar la prevención del daño ocular visual causado por la exposición prolongada a la radiación ultravioleta y el uso intensivo de dispositivos electrónicos.</p>
+<p>La plataforma permite que los usuarios consulten información preventiva, identifiquen factores de riesgo, realicen una evaluación básica de hábitos visuales y reciban recomendaciones personalizadas para mejorar el cuidado de su visión.</p>
+</section>
+
+<section id="problema" class="card">
+<h2>Planteamiento del problema</h2>
+<p>En la actualidad, el uso intensivo de dispositivos electrónicos como computadoras, teléfonos móviles y tabletas ha incrementado significativamente, generando un impacto directo en la salud visual de los usuarios.</p>
+<p>Diversos factores como la exposición prolongada a pantallas, la radiación ultravioleta, la mala iluminación y la falta de descansos visuales pueden provocar molestias como sequedad ocular, irritación, visión borrosa, cansancio visual y dolor de cabeza.</p>
+<p>El principal problema radica en la falta de educación preventiva, ya que muchos usuarios desconocen los riesgos asociados a estos factores y no aplican medidas adecuadas de protección ocular.</p>
+<p>Por esta razón, se plantea la implementación de un sistema web educativo que permita informar, evaluar y generar recomendaciones sobre la salud visual, contribuyendo a la prevención del daño ocular.</p>
+</section>
+
+<section id="info" class="card">
+<h2>Información científica sobre la salud visual</h2>
+
+<p>La salud visual puede verse afectada por diversos factores ambientales y tecnológicos, principalmente la exposición a radiación ultravioleta y el uso prolongado de dispositivos electrónicos. Estos factores pueden generar efectos acumulativos si no se aplican medidas preventivas adecuadas.</p>
+
+<p>La radiación ultravioleta forma parte del espectro electromagnético y es emitida principalmente por el sol. Aunque no es visible al ojo humano, puede generar efectos negativos en los tejidos oculares cuando existe exposición prolongada sin protección.</p>
+
+<p>Por otro lado, la fatiga visual digital se produce debido a la exposición continua a pantallas, donde factores como la iluminación artificial, la reducción del parpadeo y la concentración visual prolongada afectan el funcionamiento natural del ojo.</p>
+
+<div class="grid">
+
+<div class="info-box">
+<h3>Radiación ultravioleta</h3>
+<p>La radiación UV puede penetrar estructuras sensibles del ojo como la córnea, el cristalino y la retina. Su exposición acumulativa puede aumentar el riesgo de afecciones visuales.</p>
+</div>
+
+<div class="info-box">
+<h3>Fatiga visual digital</h3>
+<p>El uso excesivo de pantallas puede provocar sequedad ocular, irritación, visión borrosa, dolor de cabeza y dificultad para enfocar correctamente.</p>
+</div>
+
+<div class="info-box">
+<h3>Prevención ocular</h3>
+<p>La prevención incluye descansos visuales, uso de lentes con protección UV, reducción del brillo de pantallas, buena iluminación y controles visuales periódicos.</p>
+</div>
+
+</div>
+</section>
+
+<section id="riesgo" class="card">
+<h2>Factores de riesgo asociados a la salud visual</h2>
+
+<p>Los factores de riesgo visual son condiciones o hábitos que aumentan la probabilidad de desarrollar afecciones oculares. En el contexto actual, estos factores están relacionados principalmente con el estilo de vida digital y la exposición ambiental.</p>
+
+<ul>
+<li>Exposición prolongada a pantallas sin pausas visuales.</li>
+<li>Exposición directa a radiación solar sin protección ocular.</li>
+<li>Uso de dispositivos en condiciones de iluminación inadecuadas.</li>
+<li>Disminución del parpadeo durante el uso de pantallas.</li>
+<li>Falta de controles médicos oftalmológicos.</li>
+<li>Uso excesivo de dispositivos móviles en espacios oscuros.</li>
+<li>Distancia inadecuada entre los ojos y la pantalla.</li>
+</ul>
+
+<p>La identificación temprana de estos factores permite aplicar estrategias preventivas que reduzcan el impacto negativo en la salud visual y mejoren la calidad de vida del usuario.</p>
+</section>
+
+<section id="evaluacion" class="card">
+<h2>Evaluación de riesgo visual</h2>
+<p>Responde las siguientes preguntas. El sistema calculará un nivel preventivo de riesgo visual según tus hábitos.</p>
+
+<div class="question">
+<label>1. ¿Cuántas horas al día utilizas pantallas?</label><br>
+<select id="p1">
+<option value="0">Menos de 3 horas</option>
+<option value="1">Entre 3 y 5 horas</option>
+<option value="2">Más de 5 horas</option>
+</select>
+</div>
+
+<div class="question">
+<label>2. ¿Utilizas lentes con protección UV al exponerte al sol?</label><br>
+<select id="p2">
+<option value="0">Siempre</option>
+<option value="1">A veces</option>
+<option value="2">Nunca</option>
+</select>
+</div>
+
+<div class="question">
+<label>3. ¿Presentas ardor, sequedad o cansancio visual?</label><br>
+<select id="p3">
+<option value="0">Rara vez</option>
+<option value="1">Algunas veces</option>
+<option value="2">Frecuentemente</option>
+</select>
+</div>
+
+<div class="question">
+<label>4. ¿Realizas descansos visuales durante el uso de pantallas?</label><br>
+<select id="p4">
+<option value="0">Sí, frecuentemente</option>
+<option value="1">A veces</option>
+<option value="2">No realizo descansos</option>
+</select>
+</div>
+
+<button onclick="calc()">Evaluar riesgo visual</button>
+
+<div id="res"></div>
+</section>
+
+<section id="recomendaciones" class="card">
+<h2>Recomendaciones de protección ocular</h2>
+<ul>
+<li>Aplicar la regla 20-20-20 durante el uso prolongado de pantallas.</li>
+<li>Utilizar lentes con protección UV durante la exposición solar.</li>
+<li>Reducir el brillo de las pantallas y evitar reflejos directos.</li>
+<li>Mantener una distancia adecuada entre los ojos y el dispositivo.</li>
+<li>Trabajar o estudiar en ambientes con iluminación adecuada.</li>
+<li>Realizar chequeos visuales periódicos con un especialista.</li>
+</ul>
+</section>
+
+<section id="impacto" class="card">
+<h2>Impacto del sistema en la salud visual</h2>
+
+<p>El sistema web educativo propuesto tiene como finalidad contribuir a la reducción de riesgos asociados a la salud visual mediante la educación y concienciación del usuario.</p>
+
+<p>A través de la evaluación de hábitos y la generación de recomendaciones, el sistema permite identificar conductas de riesgo y promover prácticas saludables.</p>
+
+<p>La implementación de este tipo de herramientas digitales facilita el acceso a información preventiva, especialmente en contextos donde la educación en salud visual es limitada.</p>
+
+<p>El impacto esperado del sistema se centra en el aumento del conocimiento, la mejora de hábitos visuales y la adopción de medidas preventivas frente a la radiación UV y el uso excesivo de pantallas.</p>
+</section>
+
+<section id="proyecto" class="card">
+<h2>Descripción técnica del proyecto</h2>
+<p><strong>Título:</strong> Implementación de un sistema web educativo para la prevención del daño ocular visual utilizando arquitectura en nube.</p>
+<p><strong>Tecnologías utilizadas:</strong> HTML, CSS y JavaScript.</p>
+<p><strong>Entorno de desarrollo:</strong> Visual Studio Code.</p>
+<p><strong>Implementación en nube:</strong> El sistema será desplegado en la plataforma Render, utilizando su modalidad open source o gratuita para facilitar la publicación del sitio en internet.</p>
+
+<h3>Base teórica del sistema</h3>
+<p>La información presentada en el sistema se fundamenta en estudios relacionados con radiación ultravioleta, fatiga visual digital y prevención de enfermedades oculares.</p>
+<p>El contenido fue adaptado a un formato educativo accesible, con el objetivo de facilitar la comprensión del usuario y promover la aplicación de medidas preventivas en la vida diaria.</p>
+</section>
+
+</div>
+
+<footer>
+<p>Universidad Mariano Gálvez de Guatemala | Proyecto de Graduación 2026 | Elaboración propia</p>
+</footer>
+
+<script>
+function calc(){
+let t=Number(p1.value)+Number(p2.value)+Number(p3.value)+Number(p4.value);
+let r=document.getElementById("res");
+
+if(t<=2){
+r.innerHTML="<div class='resultado bajo'><h3>Resultado: Riesgo Bajo</h3><p>El usuario presenta hábitos visuales adecuados. Se recomienda mantener descansos visuales, usar protección UV y continuar con controles preventivos.</p></div>";
+}else if(t<=5){
+r.innerHTML="<div class='resultado medio'><h3>Resultado: Riesgo Medio</h3><p>El usuario presenta algunos factores de riesgo. Se recomienda reducir el tiempo frente a pantallas, aplicar descansos visuales y utilizar protección ocular adecuada.</p></div>";
+}else{
+r.innerHTML="<div class='resultado alto'><h3>Resultado: Riesgo Alto</h3><p>El usuario presenta alta exposición a factores de riesgo visual. Se recomienda mejorar hábitos digitales, usar protección UV y consultar a un especialista si los síntomas persisten.</p></div>";
+}
+
+r.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
+```
+
+Guarda con **Ctrl + S** y recarga la página.
