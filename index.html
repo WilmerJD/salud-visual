@@ -11,102 +11,252 @@
   --azul2:#1e3a8a;
   --celeste:#0ea5e9;
   --verde:#16a34a;
+  --amarillo:#ca8a04;
+  --rojo:#dc2626;
 }
 
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Segoe UI, Arial, sans-serif;background:#eef5fb;color:#1f2937;line-height:1.6}
 
+body{
+  margin:0;
+  font-family:Segoe UI,Arial,sans-serif;
+  background:#eef5fb;
+  color:#1f2937;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* FONDO ANIMADO */
+.fondo-animado{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background:linear-gradient(120deg,#0ea5e9,#1e3a8a,#38bdf8,#0f172a);
+  background-size:300% 300%;
+  animation:moverFondo 12s ease infinite;
+  opacity:.18;
+}
+
+@keyframes moverFondo{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* HEADER */
 header{
   background:linear-gradient(135deg,var(--azul),var(--azul2),var(--celeste));
   color:white;
-  padding:20px 8%;
+  padding:22px 8%;
   position:sticky;
   top:0;
   z-index:10;
   box-shadow:0 8px 25px rgba(0,0,0,.25);
 }
 
-header h1{margin:0}
-header p{margin:6px 0 14px;opacity:.9}
+.titulo-animado{
+  margin:0;
+  font-size:30px;
+  animation:brilloTitulo 3s infinite alternate;
+}
+
+@keyframes brilloTitulo{
+  from{
+    text-shadow:0 0 5px #38bdf8;
+    transform:scale(1);
+  }
+  to{
+    text-shadow:0 0 18px #ffffff,0 0 28px #0ea5e9;
+    transform:scale(1.02);
+  }
+}
+
+header p{
+  margin:6px 0 14px;
+  opacity:.9;
+}
 
 nav a{
   color:#e0f2fe;
-  margin-right:15px;
+  margin-right:14px;
   text-decoration:none;
   font-weight:bold;
 }
 
-nav a:hover{text-decoration:underline;color:white}
+nav a:hover{
+  text-decoration:underline;
+  color:white;
+}
 
-.container{width:90%;max-width:1100px;margin:auto;padding:20px}
+/* CONTENIDO */
+.container{
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
 
 .card{
-  background:white;
-  padding:25px;
-  margin:20px 0;
-  border-radius:15px;
-  box-shadow:0 5px 15px rgba(0,0,0,.08)
+  background:rgba(255,255,255,.95);
+  padding:28px;
+  margin:22px 0;
+  border-radius:18px;
+  box-shadow:0 5px 16px rgba(0,0,0,.08);
+  animation:fade .6s ease;
+  backdrop-filter:blur(5px);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:15px;
+  gap:16px;
 }
 
 .info-box{
   background:#f8fbff;
   padding:18px;
   border-left:5px solid var(--azul2);
-  border-radius:12px;
+  border-radius:14px;
 }
 
 .question{
   background:#f8fbff;
-  padding:15px;
+  padding:16px;
   border-left:5px solid var(--azul2);
   margin:15px 0;
-  border-radius:10px;
+  border-radius:12px;
 }
 
 select{
   margin-top:8px;
-  padding:8px;
+  padding:9px;
   width:100%;
-  max-width:350px;
+  max-width:420px;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
 }
 
 button{
   background:var(--verde);
   color:white;
-  padding:12px 18px;
+  padding:13px 20px;
   border:none;
-  border-radius:8px;
+  border-radius:10px;
   cursor:pointer;
   font-weight:bold;
+  margin-top:10px;
 }
 
 button:hover{background:#12813b}
 
-.resultado{margin-top:20px;padding:20px;border-radius:10px}
-.bajo{background:#dcfce7;border-left:6px solid #16a34a}
-.medio{background:#fef9c3;border-left:6px solid #ca8a04}
-.alto{background:#fee2e2;border-left:6px solid #dc2626}
+.btn-sec{
+  background:#1e3a8a;
+  margin-left:8px;
+}
+
+.btn-sec:hover{background:#172554}
+
+.resultado{
+  margin-top:22px;
+  padding:22px;
+  border-radius:14px;
+}
+
+.bajo{background:#dcfce7;border-left:7px solid var(--verde)}
+.medio{background:#fef9c3;border-left:7px solid var(--amarillo)}
+.alto{background:#fee2e2;border-left:7px solid var(--rojo)}
+
+.progress{
+  background:#e5e7eb;
+  height:16px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  transition:.5s;
+}
 
 footer{
   background:#0f172a;
   color:white;
   text-align:center;
-  padding:20px;
+  padding:22px;
+}
+
+/* CELULAR PRO */
+@media(max-width:768px){
+  header{
+    padding:16px;
+    text-align:center;
+  }
+
+  .titulo-animado{
+    font-size:22px;
+  }
+
+  header p{
+    font-size:14px;
+  }
+
+  nav{
+    margin-top:10px;
+  }
+
+  nav a{
+    display:inline-block;
+    margin:5px;
+    font-size:13px;
+    background:rgba(255,255,255,.12);
+    padding:6px 8px;
+    border-radius:8px;
+  }
+
+  .container{
+    width:95%;
+    padding:10px;
+  }
+
+  .card{
+    padding:18px;
+    margin:15px 0;
+  }
+
+  h2{font-size:21px}
+  h3{font-size:18px}
+
+  button{
+    width:100%;
+    margin-left:0!important;
+    margin-top:10px;
+  }
+
+  select{
+    max-width:100%;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="fondo-animado"></div>
+
 <header>
-<h1>Sistema Web Educativo de Salud Visual</h1>
+<h1 class="titulo-animado">Sistema Web Educativo de Salud Visual</h1>
 <p>Prevención del daño ocular visual mediante educación digital y arquitectura en nube</p>
+
 <nav>
 <a href="#inicio">Inicio</a>
 <a href="#problema">Problema</a>
@@ -122,113 +272,105 @@ footer{
 <div class="container">
 
 <section id="inicio" class="card">
-<h2>Introducción</h2>
+<h2>👁️ Introducción</h2>
 <p>El sistema web educativo de salud visual tiene como propósito informar, orientar y apoyar la prevención del daño ocular visual causado por la exposición prolongada a la radiación ultravioleta y el uso intensivo de dispositivos electrónicos.</p>
-<p>La plataforma permite que los usuarios consulten información preventiva, identifiquen factores de riesgo, realicen una evaluación básica de hábitos visuales y reciban recomendaciones personalizadas para mejorar el cuidado de su visión.</p>
+<p>La plataforma permite consultar información preventiva, identificar factores de riesgo, realizar una evaluación básica de hábitos visuales y recibir recomendaciones personalizadas.</p>
 </section>
 
 <section id="problema" class="card">
-<h2>Planteamiento del problema</h2>
-<p>En la actualidad, el uso intensivo de dispositivos electrónicos como computadoras, teléfonos móviles y tabletas ha incrementado significativamente, generando un impacto directo en la salud visual de los usuarios.</p>
-<p>Diversos factores como la exposición prolongada a pantallas, la radiación ultravioleta, la mala iluminación y la falta de descansos visuales pueden provocar molestias como sequedad ocular, irritación, visión borrosa, cansancio visual y dolor de cabeza.</p>
-<p>El principal problema radica en la falta de educación preventiva, ya que muchos usuarios desconocen los riesgos asociados a estos factores y no aplican medidas adecuadas de protección ocular.</p>
-<p>Por esta razón, se plantea la implementación de un sistema web educativo que permita informar, evaluar y generar recomendaciones sobre la salud visual, contribuyendo a la prevención del daño ocular.</p>
+<h2>⚠️ Planteamiento del problema</h2>
+<p>El uso intensivo de dispositivos electrónicos como computadoras, teléfonos móviles y tabletas ha incrementado significativamente, generando un impacto directo en la salud visual de los usuarios.</p>
+<p>La exposición prolongada a pantallas, la radiación ultravioleta, la mala iluminación y la falta de descansos visuales pueden provocar sequedad ocular, irritación, visión borrosa, cansancio visual y dolor de cabeza.</p>
+<p>Por esta razón, se propone una herramienta web educativa que centralice información y oriente al usuario mediante una evaluación preventiva.</p>
 </section>
 
 <section id="info" class="card">
-<h2>Información científica sobre la salud visual</h2>
-
-<p>La salud visual puede verse afectada por diversos factores ambientales y tecnológicos, principalmente la exposición a radiación ultravioleta y el uso prolongado de dispositivos electrónicos. Estos factores pueden generar efectos acumulativos si no se aplican medidas preventivas adecuadas.</p>
-
-<p>La radiación ultravioleta forma parte del espectro electromagnético y es emitida principalmente por el sol. Aunque no es visible al ojo humano, puede generar efectos negativos en los tejidos oculares cuando existe exposición prolongada sin protección.</p>
-
-<p>Por otro lado, la fatiga visual digital se produce debido a la exposición continua a pantallas, donde factores como la iluminación artificial, la reducción del parpadeo y la concentración visual prolongada afectan el funcionamiento natural del ojo.</p>
+<h2>📚 Información científica sobre la salud visual</h2>
+<p>La salud visual puede verse afectada por factores ambientales y tecnológicos, principalmente la exposición a radiación ultravioleta y el uso prolongado de dispositivos electrónicos.</p>
 
 <div class="grid">
-
 <div class="info-box">
-<h3>Radiación ultravioleta</h3>
-<p>La radiación UV puede penetrar estructuras sensibles del ojo como la córnea, el cristalino y la retina. Su exposición acumulativa puede aumentar el riesgo de afecciones visuales.</p>
+<h3>☀️ Radiación ultravioleta</h3>
+<p>La radiación UV puede afectar estructuras sensibles del ojo como la córnea, el cristalino y la retina. Su exposición acumulativa puede aumentar el riesgo de afecciones visuales.</p>
 </div>
 
 <div class="info-box">
-<h3>Fatiga visual digital</h3>
+<h3>💻 Fatiga visual digital</h3>
 <p>El uso excesivo de pantallas puede provocar sequedad ocular, irritación, visión borrosa, dolor de cabeza y dificultad para enfocar correctamente.</p>
 </div>
 
 <div class="info-box">
-<h3>Prevención ocular</h3>
+<h3>🛡️ Prevención ocular</h3>
 <p>La prevención incluye descansos visuales, uso de lentes con protección UV, reducción del brillo de pantallas, buena iluminación y controles visuales periódicos.</p>
 </div>
-
 </div>
 </section>
 
 <section id="riesgo" class="card">
-<h2>Factores de riesgo asociados a la salud visual</h2>
-
-<p>Los factores de riesgo visual son condiciones o hábitos que aumentan la probabilidad de desarrollar afecciones oculares. En el contexto actual, estos factores están relacionados principalmente con el estilo de vida digital y la exposición ambiental.</p>
-
+<h2>🚨 Factores de riesgo visual</h2>
 <ul>
 <li>Exposición prolongada a pantallas sin pausas visuales.</li>
 <li>Exposición directa a radiación solar sin protección ocular.</li>
 <li>Uso de dispositivos en condiciones de iluminación inadecuadas.</li>
 <li>Disminución del parpadeo durante el uso de pantallas.</li>
-<li>Falta de controles médicos oftalmológicos.</li>
+<li>Falta de controles oftalmológicos periódicos.</li>
 <li>Uso excesivo de dispositivos móviles en espacios oscuros.</li>
 <li>Distancia inadecuada entre los ojos y la pantalla.</li>
 </ul>
-
-<p>La identificación temprana de estos factores permite aplicar estrategias preventivas que reduzcan el impacto negativo en la salud visual y mejoren la calidad de vida del usuario.</p>
 </section>
 
 <section id="evaluacion" class="card">
-<h2>Evaluación de riesgo visual</h2>
+<h2>🧪 Evaluación de riesgo visual</h2>
 <p>Responde las siguientes preguntas. El sistema calculará un nivel preventivo de riesgo visual según tus hábitos.</p>
 
-<div class="question">
-<label>1. ¿Cuántas horas al día utilizas pantallas?</label><br>
-<select id="p1">
-<option value="0">Menos de 3 horas</option>
-<option value="1">Entre 3 y 5 horas</option>
-<option value="2">Más de 5 horas</option>
-</select>
+<div class="question"><label>1. ¿Cuántas horas al día utilizas pantallas?</label><br>
+<select id="p1"><option value="0">Menos de 3 horas</option><option value="1">Entre 3 y 5 horas</option><option value="2">Más de 5 horas</option></select>
 </div>
 
-<div class="question">
-<label>2. ¿Utilizas lentes con protección UV al exponerte al sol?</label><br>
-<select id="p2">
-<option value="0">Siempre</option>
-<option value="1">A veces</option>
-<option value="2">Nunca</option>
-</select>
+<div class="question"><label>2. ¿Utilizas lentes con protección UV al exponerte al sol?</label><br>
+<select id="p2"><option value="0">Siempre</option><option value="1">A veces</option><option value="2">Nunca</option></select>
 </div>
 
-<div class="question">
-<label>3. ¿Presentas ardor, sequedad o cansancio visual?</label><br>
-<select id="p3">
-<option value="0">Rara vez</option>
-<option value="1">Algunas veces</option>
-<option value="2">Frecuentemente</option>
-</select>
+<div class="question"><label>3. ¿Presentas ardor, sequedad o cansancio visual?</label><br>
+<select id="p3"><option value="0">Rara vez</option><option value="1">Algunas veces</option><option value="2">Frecuentemente</option></select>
 </div>
 
-<div class="question">
-<label>4. ¿Realizas descansos visuales durante el uso de pantallas?</label><br>
-<select id="p4">
-<option value="0">Sí, frecuentemente</option>
-<option value="1">A veces</option>
-<option value="2">No realizo descansos</option>
-</select>
+<div class="question"><label>4. ¿Realizas descansos visuales durante el uso de pantallas?</label><br>
+<select id="p4"><option value="0">Sí, frecuentemente</option><option value="1">A veces</option><option value="2">No realizo descansos</option></select>
+</div>
+
+<div class="question"><label>5. ¿Usas pantallas en lugares oscuros?</label><br>
+<select id="p5"><option value="0">Nunca</option><option value="1">A veces</option><option value="2">Frecuentemente</option></select>
+</div>
+
+<div class="question"><label>6. ¿Ajustas el brillo de la pantalla según la iluminación?</label><br>
+<select id="p6"><option value="0">Siempre</option><option value="1">A veces</option><option value="2">Nunca</option></select>
+</div>
+
+<div class="question"><label>7. ¿Te realizas chequeos visuales periódicos?</label><br>
+<select id="p7"><option value="0">Sí</option><option value="1">Ocasionalmente</option><option value="2">Nunca</option></select>
+</div>
+
+<div class="question"><label>8. ¿Utilizas dispositivos electrónicos antes de dormir?</label><br>
+<select id="p8"><option value="0">Rara vez</option><option value="1">Algunas veces</option><option value="2">Frecuentemente</option></select>
+</div>
+
+<div class="question"><label>9. ¿Mantienes una distancia adecuada entre tus ojos y la pantalla?</label><br>
+<select id="p9"><option value="0">Sí</option><option value="1">A veces</option><option value="2">No</option></select>
+</div>
+
+<div class="question"><label>10. ¿Has recibido orientación profesional sobre cuidado visual?</label><br>
+<select id="p10"><option value="0">Sí</option><option value="1">Hace mucho tiempo</option><option value="2">Nunca</option></select>
 </div>
 
 <button onclick="calc()">Evaluar riesgo visual</button>
+<button class="btn-sec" onclick="reiniciar()">Reiniciar evaluación</button>
 
 <div id="res"></div>
 </section>
 
 <section id="recomendaciones" class="card">
-<h2>Recomendaciones de protección ocular</h2>
+<h2>✅ Recomendaciones de protección ocular</h2>
 <ul>
 <li>Aplicar la regla 20-20-20 durante el uso prolongado de pantallas.</li>
 <li>Utilizar lentes con protección UV durante la exposición solar.</li>
@@ -240,27 +382,19 @@ footer{
 </section>
 
 <section id="impacto" class="card">
-<h2>Impacto del sistema en la salud visual</h2>
-
-<p>El sistema web educativo propuesto tiene como finalidad contribuir a la reducción de riesgos asociados a la salud visual mediante la educación y concienciación del usuario.</p>
-
-<p>A través de la evaluación de hábitos y la generación de recomendaciones, el sistema permite identificar conductas de riesgo y promover prácticas saludables.</p>
-
-<p>La implementación de este tipo de herramientas digitales facilita el acceso a información preventiva, especialmente en contextos donde la educación en salud visual es limitada.</p>
-
-<p>El impacto esperado del sistema se centra en el aumento del conocimiento, la mejora de hábitos visuales y la adopción de medidas preventivas frente a la radiación UV y el uso excesivo de pantallas.</p>
+<h2>📈 Impacto del sistema</h2>
+<p>El sistema contribuye a la reducción de riesgos asociados a la salud visual mediante educación, concienciación y recomendaciones personalizadas.</p>
+<p>Su implementación en la nube permite que los usuarios puedan acceder desde distintos dispositivos, fortaleciendo el alcance tecnológico y educativo del proyecto.</p>
 </section>
 
 <section id="proyecto" class="card">
-<h2>Descripción técnica del proyecto</h2>
+<h2>☁️ Descripción técnica del proyecto</h2>
 <p><strong>Título:</strong> Implementación de un sistema web educativo para la prevención del daño ocular visual utilizando arquitectura en nube.</p>
 <p><strong>Tecnologías utilizadas:</strong> HTML, CSS y JavaScript.</p>
 <p><strong>Entorno de desarrollo:</strong> Visual Studio Code.</p>
-<p><strong>Implementación en nube:</strong> El sistema será desplegado en la plataforma Render, utilizando su modalidad open source o gratuita para facilitar la publicación del sitio en internet.</p>
-
-<h3>Base teórica del sistema</h3>
-<p>La información presentada en el sistema se fundamenta en estudios relacionados con radiación ultravioleta, fatiga visual digital y prevención de enfermedades oculares.</p>
-<p>El contenido fue adaptado a un formato educativo accesible, con el objetivo de facilitar la comprensión del usuario y promover la aplicación de medidas preventivas en la vida diaria.</p>
+<p><strong>Repositorio:</strong> GitHub.</p>
+<p><strong>Implementación en nube:</strong> Plataforma Render.</p>
+<p><strong>URL pública:</strong> <a href="https://salud-visual.onrender.com" target="_blank">https://salud-visual.onrender.com</a></p>
 </section>
 
 </div>
@@ -271,23 +405,55 @@ footer{
 
 <script>
 function calc(){
-let t=Number(p1.value)+Number(p2.value)+Number(p3.value)+Number(p4.value);
+let t =
+Number(p1.value)+Number(p2.value)+Number(p3.value)+Number(p4.value)+
+Number(p5.value)+Number(p6.value)+Number(p7.value)+Number(p8.value)+
+Number(p9.value)+Number(p10.value);
+
+let porcentaje = Math.round((t/20)*100);
 let r=document.getElementById("res");
 
-if(t<=2){
-r.innerHTML="<div class='resultado bajo'><h3>Resultado: Riesgo Bajo</h3><p>El usuario presenta hábitos visuales adecuados. Se recomienda mantener descansos visuales, usar protección UV y continuar con controles preventivos.</p></div>";
-}else if(t<=5){
-r.innerHTML="<div class='resultado medio'><h3>Resultado: Riesgo Medio</h3><p>El usuario presenta algunos factores de riesgo. Se recomienda reducir el tiempo frente a pantallas, aplicar descansos visuales y utilizar protección ocular adecuada.</p></div>";
+let clase, titulo, texto, color, recomendaciones;
+
+if(t<=6){
+clase="bajo";
+titulo="Resultado: Riesgo Bajo";
+texto="El usuario presenta hábitos visuales adecuados.";
+color="#16a34a";
+recomendaciones="Mantener descansos visuales, protección UV, buena iluminación y controles preventivos.";
+}else if(t<=13){
+clase="medio";
+titulo="Resultado: Riesgo Medio";
+texto="El usuario presenta factores moderados de riesgo visual.";
+color="#ca8a04";
+recomendaciones="Reducir tiempo frente a pantallas, aplicar regla 20-20-20, ajustar brillo y mejorar hábitos nocturnos.";
 }else{
-r.innerHTML="<div class='resultado alto'><h3>Resultado: Riesgo Alto</h3><p>El usuario presenta alta exposición a factores de riesgo visual. Se recomienda mejorar hábitos digitales, usar protección UV y consultar a un especialista si los síntomas persisten.</p></div>";
+clase="alto";
+titulo="Resultado: Riesgo Alto";
+texto="El usuario presenta alta exposición a factores de riesgo visual.";
+color="#dc2626";
+recomendaciones="Modificar hábitos digitales, usar protección UV, reducir pantallas antes de dormir y consultar a un especialista si los síntomas persisten.";
 }
 
+r.innerHTML=`
+<div class="resultado ${clase}">
+<h3>${titulo}</h3>
+<p><strong>Puntaje obtenido:</strong> ${t} de 20 puntos.</p>
+<div class="progress"><div class="bar" style="width:${porcentaje}%;background:${color};"></div></div>
+<p>${texto}</p>
+<p><strong>Recomendación personalizada:</strong> ${recomendaciones}</p>
+</div>
+`;
+
 r.scrollIntoView({behavior:"smooth"});
+}
+
+function reiniciar(){
+document.querySelectorAll("select").forEach(s => s.value="0");
+document.getElementById("res").innerHTML="";
+location.href="#evaluacion";
 }
 </script>
 
 </body>
 </html>
-```
-
-Guarda con **Ctrl + S** y recarga la página.
